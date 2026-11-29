@@ -1261,6 +1261,7 @@ services:
       - ./ubuntu/entrypoint.sh:/usr/local/bin/entrypoint.sh:ro
       - ./ubuntu/ctfd-wsgi.py:/opt/CTFd/wsgi.py:ro
       - ./ubuntu/ctfd-gunicorn.conf.py:/usr/local/lib/ctfd-gunicorn.conf.py:ro
+      - ./ubuntu/ctfd-plugins/containers:/opt/CTFd/CTFd/plugins/containers:ro
     extra_hosts: *lab-hosts
     networks:
       desktop:

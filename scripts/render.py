@@ -908,6 +908,9 @@ def render_compose(
         "      - ./ubuntu/entrypoint.sh:/usr/local/bin/entrypoint.sh:ro",
         "      - ./ubuntu/ctfd-wsgi.py:/opt/CTFd/wsgi.py:ro",
         "      - ./ubuntu/ctfd-gunicorn.conf.py:/usr/local/lib/ctfd-gunicorn.conf.py:ro",
+        # Plugin also lives in the image. Bind so a recreate cannot drop it.
+        # Do not set DOCKER_HOST; do not point this service at :2375.
+        "      - ./ubuntu/ctfd-plugins/containers:/opt/CTFd/CTFd/plugins/containers:ro",
         *dual_lan(CTFD_IP),
         "    logging: *json-logs",
         "    healthcheck:",
